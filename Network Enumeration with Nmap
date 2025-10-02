@@ -1,0 +1,89 @@
+// nmap //
+// Host and Port Scanning //
+
+// -p- 	Scan all ports. //
+
+  nmap -p- 10.129.153.162
+
+  PORT      STATE SERVICE
+  22/tcp    open  ssh
+  80/tcp    open  http
+  110/tcp   open  pop3
+  139/tcp   open  netbios-ssn
+  143/tcp   open  imap
+  445/tcp   open  microsoft-ds
+  31337/tcp open  Elite
+
+R = 7 Puertos Abiertos
+
+// -sC 	Perform a Script Scan with scripts that are categorized as "default". //
+
+nmap -sC 10.129.153.162
+
+| smb-os-discovery: 
+|   OS: Windows 6.1 (Samba 4.7.6-Ubuntu)
+|   Computer name: nix-nmap-default
+|   NetBIOS computer name: NIX-NMAP-DEFAULT\x00
+|   Domain name: \x00
+|   FQDN: nix-nmap-default
+|_  System time: 2025-10-02T06:57:08+02:00
+
+R = nix-nmap-default
+
+
+// -A 	Performs OS Detection, Service Detection, and traceroute scans. // // poquito mas tardado //
+
+| smb-os-discovery: 
+|   OS: Windows 6.1 (Samba 4.7.6-Ubuntu)
+|   Computer name: nix-nmap-default
+|   NetBIOS computer name: NIX-NMAP-DEFAULT\x00
+|   Domain name: \x00
+|   FQDN: nix-nmap-default
+|_  System time: 2025-10-02T06:54:47+02:00
+
+R = nix-nmap-default
+
+
+// Perform a full TCP port scan on your target and create an HTML report. Submit the number of the highest port as the answer.  //
+// -oX filename 	Stores the results in XML format with the name of "filename". //
+
+nmap -p- 10.129.153.162 -oX reporte
+
+// xsltproc target.xml -o target.html //
+
+xsltproc reporte -o reporte.html
+
+Port 	State (toggle closed [0] | filtered [0]) 	Service 	Reason 	Product 	Version 	Extra info
+22 	tcp 	open 	ssh  	syn-ack 	  	  	 
+80 	tcp 	open 	http  	syn-ack 	  	  	 
+110 	tcp 	open 	pop3  	syn-ack 	  	  	 
+139 	tcp 	open 	netbios-ssn  	syn-ack 	  	  	 
+143 	tcp 	open 	imap  	syn-ack 	  	  	 
+445 	tcp 	open 	microsoft-ds  	syn-ack 	  	  	 
+31337 	tcp 	open 	Elite  	syn-ack 	  	  	 
+
+R = 31337
+
+// Enumerate all ports and their services. One of the services contains the flag you have to submit as the answer. //
+
+// -sV 	Scans the discovered services for their versions. //
+
+
+nc 10.129.153.162 31337
+220 HTB{pr0F7pDv3r510nb4nn3r}
+
+
+telnet 10.129.153.162 31337
+
+Trying 10.129.153.162...
+Connected to 10.129.153.162.
+Escape character is '^]'.
+220 HTB{pr0F7pDv3r510nb4nn3r}
+
+
+
+R = HTB{pr0F7pDv3r510nb4nn3r}
+
+
+
+
